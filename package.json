@@ -1,0 +1,14 @@
+{
+  "name": "cookie-consent-banner",
+  "version": "1.0.0",
+  "description": "Drop-in GDPR cookie consent banner. One script tag, no dependencies.",
+  "main": "cookie-consent.js",
+  "homepage": "https://www.handonweb.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Hand-On-Web-Ltd/cookie-consent-banner"
+  },
+  "keywords": ["gdpr", "cookie-consent", "privacy", "javascript", "widget", "cookies", "banner"],
+  "author": "Hand On Web Ltd <outreach@handonweb.com> (https://www.handonweb.com)",
+  "license": "MIT"
+}
