@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cookie Consent Banner - Demo</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 700px;
+      margin: 60px auto;
+      padding: 0 20px;
+      color: #374151;
+      line-height: 1.7;
+    }
+    h1 { margin-bottom: 8px; }
+    .status { padding: 16px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; margin: 20px 0; }
+    .status.rejected { background: #fef2f2; border-color: #fecaca; }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 14px; }
+    button { padding: 8px 16px; border: 1px solid #d1d5db; border-radius: 6px; cursor: pointer; background: #fff; margin: 4px; }
+    button:hover { background: #f9fafb; }
+  </style>
+</head>
+<body>
+  <h1>🍪 Cookie Consent Banner</h1>
+  <p>This is a demo page. The banner should appear at the bottom.</p>
+
+  <div class="status" id="status">
+    <strong>Consent status:</strong> <span id="consent-status">Not yet decided</span>
+  </div>
+
+  <p>
+    <button onclick="CookieConsent.reset(); location.reload();">Reset Consent</button>
+    <button onclick="document.getElementById('consent-status').textContent = CookieConsent.hasConsented() ? 'Accepted' : CookieConsent.hasRejected() ? 'Rejected' : 'Not set'">Check Status</button>
+  </p>
+
+  <h2>How to add it to your site</h2>
+  <p>Add these two lines before <code>&lt;/body&gt;</code>:</p>
+  <pre><code>&lt;link rel="stylesheet" href="cookie-consent.css"&gt;
+&lt;script src="cookie-consent.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  CookieConsent.init({
+    message: "We use cookies to improve your experience.",
+    policyUrl: "/privacy-policy"
+  });
+&lt;/script&gt;</code></pre>
+
+  <link rel="stylesheet" href="cookie-consent.css">
+  <script src="cookie-consent.js"></script>
+  <script>
+    CookieConsent.init({
+      message: "We use cookies to make this site work properly and to improve your experience.",
+      policyUrl: "#privacy",
+      position: "bottom",
+      theme: "dark",
+      onAccept: function() {
+        document.getElementById('consent-status').textContent = 'Accepted ✅';
+        document.getElementById('status').className = 'status';
+      },
+      onReject: function() {
+        document.getElementById('consent-status').textContent = 'Rejected ❌';
+        document.getElementById('status').className = 'status rejected';
+      }
+    });
+
+    // Show initial status
+    if (CookieConsent.hasConsented()) document.getElementById('consent-status').textContent = 'Accepted ✅';
+    else if (CookieConsent.hasRejected()) { document.getElementById('consent-status').textContent = 'Rejected ❌'; document.getElementById('status').className = 'status rejected'; }
+  </script>
+</body>
+</html>
